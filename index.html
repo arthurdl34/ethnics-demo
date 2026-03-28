@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ethnics — Vêtements & Accessoires d'Ailleurs · Montpellier</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Nunito:wght@200;300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ocre:#c8874a;
+  --ocre2:#e8a96e;
+  --sable:#f7f0e6;
+  --sable2:#ede3d2;
+  --brique:#9b3e1e;
+  --nuit:#1a1208;
+  --nuit2:#2e1f0f;
+  --vert:#3d6642;
+  --texte:#2a1a0a;
+  --doux:rgba(200,135,74,.15);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'Nunito',sans-serif;
+  background:var(--sable);
+  color:var(--texte);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ── CURSEUR ── */
+#c{width:12px;height:12px;border-radius:50%;background:var(--brique);
+   position:fixed;pointer-events:none;z-index:9999;
+   transform:translate(-50%,-50%);
+   transition:width .2s,height .2s,opacity .2s;mix-blend-mode:multiply}
+#c.xl{width:44px;height:44px;opacity:.35}
+
+/* ── INTRO ANIMÉE ── */
+#intro{
+  position:fixed;inset:0;z-index:8000;
+  background:var(--nuit);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:1.5rem;
+  transition:opacity .8s,visibility .8s;
+}
+#intro.out{opacity:0;visibility:hidden}
+.intro-mot{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(2rem,6vw,5rem);
+  color:var(--sable);letter-spacing:.04em;
+  overflow:hidden;
+}
+.intro-mot span{
+  display:inline-block;
+  transform:translateY(100%);opacity:0;
+  animation:slide-up .6s ease forwards;
+}
+.intro-mot span:nth-child(2){animation-delay:.12s}
+.intro-mot span:nth-child(3){animation-delay:.24s}
+.intro-trait{width:0;height:1px;background:var(--ocre);animation:grow-line .8s .5s ease forwards}
+.intro-sub{
+  font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--ocre);opacity:0;animation:fade-in .6s 1s forwards;
+}
+@keyframes slide-up{to{transform:translateY(0);opacity:1}}
+@keyframes grow-line{to{width:120px}}
+@keyframes fade-in{to{opacity:1}}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.6rem 4vw;
+  transition:all .35s;
+}
+nav.bg{
+  background:rgba(247,240,230,.93);
+  backdrop-filter:blur(12px);
+  padding:1rem 4vw;
+  border-bottom:1px solid rgba(200,135,74,.2);
+}
+.logo{
+  font-family:'DM Serif Display',serif;
+  font-style:italic;font-size:1.8rem;
+  color:var(--sable);transition:color .3s;
+  text-decoration:none;letter-spacing:.02em;
+}
+nav.bg .logo{color:var(--nuit)}
+.nav-r{display:flex;align-items:center;gap:2rem}
+.nav-r a{
+  text-decoration:none;font-size:.7rem;letter-spacing:.16em;
+  text-transform:uppercase;font-weight:600;
+  color:rgba(247,240,230,.6);transition:color .2s;
+}
+nav.bg .nav-r a{color:rgba(42,26,10,.5)}
+.nav-r a:hover{color:var(--ocre)!important}
+.nav-contact{
+  border:1px solid rgba(200,135,74,.5)!important;
+  padding:.4rem 1rem!important;color:var(--ocre)!important;
+  transition:all .2s!important;
+}
+.nav-contact:hover{background:var(--ocre)!important;color:var(--nuit)!important}
+
+/* ── HERO PLEINE PAGE ── */
+.hero{
+  height:100vh;min-height:600px;
+  display:grid;grid-template-columns:1fr 1fr;
+  position:relative;overflow:hidden;
+}
+
+/* Panneau gauche — tissu sombre */
+.hero-l{
+  background:var(--nuit);
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:8rem 5vw 5rem 6vw;
+}
+/* Motif tissé SVG en fond */
+.tissu{position:absolute;inset:0;opacity:.18;pointer-events:none}
+
+.hero-tag{
+  font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--ocre);margin-bottom:1.8rem;
+  display:flex;align-items:center;gap:.8rem;z-index:2;position:relative;
+}
+.hero-tag::before{content:'';width:30px;height:1px;background:var(--ocre)}
+h1{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(3rem,5.5vw,5.5rem);
+  font-weight:400;line-height:1.06;
+  letter-spacing:-.01em;
+  color:var(--sable);
+  position:relative;z-index:2;margin-bottom:1.6rem;
+}
+h1 em{font-style:italic;color:var(--ocre2)}
+.hero-desc{
+  font-size:.9rem;font-weight:300;color:rgba(247,240,230,.45);
+  line-height:1.95;max-width:370px;
+  position:relative;z-index:2;margin-bottom:2.8rem;
+}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;position:relative;z-index:2}
+.btn-plein{
+  background:var(--ocre);color:var(--nuit);
+  padding:.8rem 2rem;font-size:.7rem;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;
+  text-decoration:none;transition:all .2s;display:inline-block;
+  border:1px solid transparent;
+}
+.btn-plein:hover{background:var(--brique);color:var(--sable)}
+.btn-vide{
+  border:1px solid rgba(200,135,74,.4);
+  color:rgba(247,240,230,.55);
+  padding:.8rem 2rem;font-size:.7rem;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;
+  text-decoration:none;transition:all .2s;display:inline-block;
+}
+.btn-vide:hover{border-color:var(--ocre);color:var(--ocre)}
+
+/* Stats héro */
+.hero-stats{
+  position:relative;z-index:2;
+  display:flex;gap:2.5rem;margin-top:3.5rem;
+  padding-top:2.5rem;
+  border-top:1px solid rgba(200,135,74,.15);
+}
+.hs-num{
+  font-family:'DM Serif Display',serif;
+  font-style:italic;font-size:2.2rem;color:var(--ocre2);line-height:1;
+}
+.hs-lab{font-size:.7rem;color:rgba(247,240,230,.35);margin-top:.25rem;line-height:1.5}
+
+/* Panneau droit — illustration voyage */
+.hero-r{
+  position:relative;overflow:hidden;
+  background:var(--sable2);
+}
+.hero-r-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 80% at 35% 55%,rgba(200,135,74,.22) 0%,transparent 55%),
+    radial-gradient(ellipse 80% 50% at 80% 15%,rgba(155,62,30,.12) 0%,transparent 50%),
+    radial-gradient(ellipse 50% 60% at 10% 90%,rgba(61,102,66,.1) 0%,transparent 45%);
+}
+/* Grand motif géométrique inspiré tissu Rajasthani */
+.hero-mandala{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:min(70vw,520px);height:min(70vw,520px);
+  opacity:.12;
+}
+/* Texte décoratif vertical */
+.hero-vertical{
+  position:absolute;right:2.5rem;top:50%;transform:translateY(-50%);
+  writing-mode:vertical-rl;
+  font-family:'DM Serif Display',serif;font-style:italic;
+  font-size:4.5rem;font-weight:400;
+  color:rgba(26,18,8,.06);letter-spacing:.06em;
+  pointer-events:none;
+}
+/* Badge rotatif */
+.badge-wrap{
+  position:absolute;bottom:4rem;left:50%;transform:translateX(-50%);
+}
+.badge{
+  width:105px;height:105px;border-radius:50%;
+  border:1px solid rgba(200,135,74,.35);
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(247,240,230,.8);backdrop-filter:blur(6px);
+  animation:spin 22s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge-in{
+  animation:spin 22s linear infinite reverse;
+  text-align:center;
+}
+.badge-in p{
+  font-family:'DM Serif Display',serif;font-style:italic;
+  font-size:.85rem;color:var(--brique);line-height:1.4;
+}
+.badge-in small{
+  font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;
+  color:rgba(42,26,10,.4);display:block;margin-top:.2rem;
+}
+/* Scroll indicator */
+.scroll-ind{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.4rem;
+  animation:bob .3s ease-in-out infinite alternate;
+}
+@keyframes bob{to{transform:translateX(-50%) translateY(4px)}}
+.scroll-ind span{
+  font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(42,26,10,.3);
+}
+.scroll-ind::after{
+  content:'';width:1px;height:28px;
+  background:linear-gradient(to bottom,var(--ocre),transparent);
+}
+
+/* ── DÉFILANT ── */
+.defilant{
+  background:var(--ocre);overflow:hidden;
+  padding:.65rem 0;
+}
+.defile{
+  display:flex;gap:3.5rem;white-space:nowrap;
+  animation:defile 20s linear infinite;
+}
+@keyframes defile{to{transform:translateX(-50%)}}
+.defile span{
+  font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;
+  font-weight:700;color:var(--nuit);
+  display:flex;align-items:center;gap:1.2rem;
+}
+.defile span::before{content:'✦';opacity:.5}
+
+/* ── SECTION GÉNÉRIQUE ── */
+section{padding:8rem 4vw}
+.sect-tag{
+  font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--ocre);margin-bottom:1.2rem;
+  display:flex;align-items:center;gap:.7rem;
+}
+.sect-tag::before{content:'';width:22px;height:1px;background:var(--ocre)}
+h2{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(2rem,3.5vw,3.2rem);
+  font-weight:400;line-height:1.15;
+  letter-spacing:.01em;
+}
+h2 em{font-style:italic;color:var(--brique)}
+
+/* ── UNIVERS ── */
+.univers{
+  display:grid;grid-template-columns:1fr 1fr;gap:9rem;align-items:center;
+}
+.univ-texte p{
+  font-size:.93rem;font-weight:300;color:#5a3c1e;
+  line-height:2.05;margin-top:2rem;
+}
+.univ-texte p+p{margin-top:1rem}
+.univ-sig{
+  font-family:'DM Serif Display',serif;font-style:italic;
+  font-size:1.4rem;color:var(--ocre);margin-top:2rem;
+}
+.univ-lien{
+  display:inline-flex;align-items:center;gap:.6rem;
+  margin-top:2rem;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--brique);text-decoration:none;font-weight:600;
+  border-bottom:1px solid rgba(155,62,30,.3);padding-bottom:.2rem;transition:all .2s;
+}
+.univ-lien:hover{color:var(--nuit);border-color:var(--nuit)}
+
+/* Visuel droit */
+.univ-visuel{position:relative;aspect-ratio:3/4}
+.uv-main{
+  position:absolute;inset:0;background:var(--nuit2);overflow:hidden;
+}
+.uv-glow{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 60% at 40% 60%,rgba(200,135,74,.32) 0%,transparent 55%);
+}
+.uv-pattern{
+  position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(45deg,rgba(200,135,74,.05) 0,rgba(200,135,74,.05) 1px,transparent 0,transparent 18px),
+    repeating-linear-gradient(-45deg,rgba(200,135,74,.04) 0,rgba(200,135,74,.04) 1px,transparent 0,transparent 18px);
+}
+.uv-label{
+  position:absolute;bottom:2.5rem;left:2.5rem;right:2.5rem;
+}
+.uv-label h3{
+  font-family:'DM Serif Display',serif;
+  font-size:2.6rem;font-weight:400;font-style:italic;
+  color:var(--sable);line-height:1.1;
+}
+.uv-label h3 em{color:var(--ocre2)}
+.uv-label p{
+  font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(200,135,74,.6);margin-top:.5rem;
+}
+/* Petits vignettes */
+.uv-corner{
+  position:absolute;top:2rem;right:2rem;
+  display:grid;grid-template-columns:1fr 1fr;gap:4px;
+  width:90px;
+}
+.uv-mini{
+  aspect-ratio:1;background:rgba(247,240,230,.06);
+  border:1px solid rgba(200,135,74,.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.7rem;color:var(--ocre);
+}
+
+/* ── UNIVERS PRODUITS ── */
+.produits{background:var(--nuit);color:var(--sable)}
+.produits h2{color:var(--sable)}
+.produits .sect-tag{color:var(--ocre2)}
+.prod-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3.5rem}
+.prod-head p{font-size:.85rem;font-weight:300;color:rgba(247,240,230,.35);max-width:260px;line-height:1.8;text-align:right}
+.prod-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:3px;
+}
+.prod-card{
+  position:relative;overflow:hidden;
+  aspect-ratio:3/4;cursor:pointer;
+}
+.pc-inner{
+  position:absolute;inset:0;
+  transition:transform .65s cubic-bezier(.25,.46,.45,.94);
+}
+.prod-card:hover .pc-inner{transform:scale(1.05)}
+
+/* Fonds uniques par carte */
+.pc1{background:#1a1208;background-image:radial-gradient(at 30% 70%,rgba(200,135,74,.45) 0%,transparent 50%),radial-gradient(at 75% 20%,rgba(155,62,30,.3) 0%,transparent 40%)}
+.pc2{background:#1f1510;background-image:radial-gradient(at 60% 35%,rgba(155,62,30,.4) 0%,transparent 50%),repeating-linear-gradient(-45deg,rgba(200,135,74,.04) 0,rgba(200,135,74,.04) 1px,transparent 0,transparent 14px)}
+.pc3{background:#121a10;background-image:radial-gradient(at 40% 65%,rgba(61,102,66,.5) 0%,transparent 50%),radial-gradient(at 80% 10%,rgba(200,135,74,.2) 0%,transparent 40%)}
+.pc4{background:#180e08;background-image:radial-gradient(at 20% 50%,rgba(200,135,74,.4) 0%,transparent 50%),radial-gradient(at 75% 80%,rgba(155,62,30,.25) 0%,transparent 40%)}
+.pc5{background:#1a1208;background-image:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(200,135,74,.3) 0%,transparent 55%),repeating-linear-gradient(0deg,rgba(200,135,74,.04) 0,rgba(200,135,74,.04) 1px,transparent 0,transparent 16px)}
+.pc6{background:#141210;background-image:radial-gradient(at 65% 25%,rgba(155,62,30,.45) 0%,transparent 50%),radial-gradient(at 15% 75%,rgba(61,102,66,.3) 0%,transparent 45%)}
+
+.pc-overlay{
+  position:absolute;inset:0;z-index:2;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:1.8rem 1.6rem;
+  background:linear-gradient(to top,rgba(26,18,8,.85) 0%,transparent 50%);
+}
+.pc-cat{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ocre);margin-bottom:.4rem}
+.pc-titre{
+  font-family:'DM Serif Display',serif;
+  font-size:1.3rem;font-weight:400;color:var(--sable);line-height:1.1;
+}
+.pc-titre em{font-style:italic}
+.pc-arrow{
+  font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(247,240,230,.35);margin-top:.6rem;
+  opacity:0;transform:translateY(5px);transition:all .3s;
+  display:flex;align-items:center;gap:.4rem;
+}
+.prod-card:hover .pc-arrow{opacity:1;transform:translateY(0)}
+
+/* Déco SVG sur certaines cartes */
+.pc-deco{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;opacity:.06;z-index:1;
+}
+
+/* ── VALEURS ── */
+.valeurs{
+  background:var(--sable2);
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;
+  padding:0;
+}
+.val{
+  padding:5rem 3.5rem;
+  background:var(--sable2);transition:background .2s;
+  position:relative;overflow:hidden;
+}
+.val:hover{background:var(--sable)}
+.val-num{
+  font-family:'DM Serif Display',serif;font-style:italic;
+  font-size:4rem;color:rgba(200,135,74,.12);line-height:1;
+  margin-bottom:1.5rem;
+}
+.val h3{
+  font-family:'DM Serif Display',serif;
+  font-size:1.35rem;font-weight:400;margin-bottom:.8rem;
+}
+.val h3 em{font-style:italic;color:var(--brique)}
+.val p{font-size:.85rem;font-weight:300;color:#7a4e28;line-height:1.9}
+
+/* ── HORAIRES / CONTACT ── */
+.contact-sect{
+  display:grid;grid-template-columns:1fr 1fr;gap:8rem;align-items:start;
+}
+.horaires-table{margin-top:2.5rem;border-top:1px solid rgba(200,135,74,.2)}
+.hor{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:.9rem 0;border-bottom:1px solid rgba(200,135,74,.15);
+  font-size:.87rem;
+}
+.hor-j{font-weight:300;color:#7a4e28}
+.hor-h{font-weight:600;color:var(--texte)}
+.hor-h.ferm{color:rgba(155,62,30,.4)}
+.adresse-bloc{
+  margin-top:2.5rem;padding:2rem 2.5rem;
+  background:var(--nuit);
+  border-left:3px solid var(--ocre);
+}
+.adresse-bloc h4{
+  font-family:'DM Serif Display',serif;
+  font-style:italic;font-size:1.3rem;color:var(--sable);margin-bottom:.7rem;
+}
+.adresse-bloc p{font-size:.85rem;color:rgba(247,240,230,.45);line-height:1.9;font-weight:300}
+.adresse-bloc a{color:var(--ocre);text-decoration:none}
+.adresse-bloc a:hover{text-decoration:underline}
+/* Formulaire */
+.form-wrap{margin-top:2.5rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem}
+.fg{display:flex;flex-direction:column;gap:.4rem}
+.fg label{font-size:.6rem;letter-spacing:.17em;text-transform:uppercase;color:rgba(122,78,40,.6)}
+.fg input,.fg textarea{
+  background:transparent;
+  border:none;border-bottom:1px solid rgba(200,135,74,.2);
+  padding:.6rem 0;font-size:.9rem;font-weight:300;
+  color:var(--texte);outline:none;
+  font-family:'Nunito',sans-serif;
+  transition:border-color .2s;width:100%;
+}
+.fg input:focus,.fg textarea:focus{border-color:var(--ocre)}
+.fg textarea{resize:none;height:90px}
+.fg-full{grid-column:span 2}
+.form-btn{
+  margin-top:1.5rem;background:var(--nuit);color:var(--sable);
+  border:none;padding:.9rem 2.5rem;cursor:pointer;
+  font-family:'Nunito',sans-serif;
+  font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;
+  transition:background .2s;
+}
+.form-btn:hover{background:var(--brique)}
+
+/* ── MAP EMBED ── */
+.map-wrap{width:100%;height:320px;margin-top:2.5rem;position:relative}
+.map-wrap iframe{width:100%;height:100%;border:none;filter:sepia(.3) contrast(.95)}
+
+/* ── INSTAGRAM ── */
+.insta{background:var(--nuit);padding:6rem 4vw;text-align:center}
+.insta h2{color:var(--sable);margin-bottom:.3rem}
+.insta .sect-tag{justify-content:center;color:var(--ocre2)}
+.insta .sect-tag::before{display:none}
+.insta .sect-tag::after{content:'';width:22px;height:1px;background:var(--ocre2)}
+.insta-handle{font-size:.85rem;font-weight:300;color:rgba(247,240,230,.35);margin-bottom:3rem;letter-spacing:.04em}
+.insta-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.ig{
+  aspect-ratio:1;overflow:hidden;
+  position:relative;cursor:pointer;
+}
+.ig-in{
+  position:absolute;inset:0;
+  transition:transform .5s ease;
+}
+.ig:hover .ig-in{transform:scale(1.06)}
+.ig1{background:#2a1a0a;background-image:radial-gradient(at 40% 60%,rgba(200,135,74,.55),transparent 55%),radial-gradient(at 75% 20%,rgba(155,62,30,.35),transparent 45%)}
+.ig2{background:#1f1510;background-image:radial-gradient(at 60% 30%,rgba(155,62,30,.5),transparent 50%),radial-gradient(at 20% 80%,rgba(200,135,74,.3),transparent 45%)}
+.ig3{background:#12180e;background-image:radial-gradient(at 35% 65%,rgba(61,102,66,.55),transparent 50%),radial-gradient(at 75% 15%,rgba(200,135,74,.25),transparent 40%)}
+.ig4{background:#2a1508;background-image:radial-gradient(at 25% 40%,rgba(200,135,74,.5),transparent 50%),radial-gradient(at 70% 75%,rgba(155,62,30,.3),transparent 45%)}
+.ig5{background:#1e1510;background-image:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(155,62,30,.5),transparent 55%),repeating-linear-gradient(45deg,rgba(200,135,74,.04) 0,rgba(200,135,74,.04) 1px,transparent 0,transparent 12px)}
+.ig-hover{
+  position:absolute;inset:0;opacity:0;
+  background:rgba(26,18,8,.6);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;color:var(--sable);
+  transition:opacity .3s;
+}
+.ig:hover .ig-hover{opacity:1}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--nuit2);color:rgba(247,240,230,.35);
+  padding:5rem 4vw 2.5rem;
+}
+.ft-top{
+  display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:4rem;
+  padding-bottom:4rem;border-bottom:1px solid rgba(200,135,74,.1);
+}
+.ft-logo{
+  font-family:'DM Serif Display',serif;font-style:italic;
+  font-size:2rem;color:var(--sable);margin-bottom:.8rem;
+}
+.ft-tagline{font-size:.82rem;font-weight:200;line-height:1.9}
+.ft-col h4{
+  font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(200,135,74,.55);margin-bottom:1.4rem;
+}
+.ft-col ul{list-style:none}
+.ft-col li{margin-bottom:.6rem}
+.ft-col a{
+  text-decoration:none;font-size:.82rem;font-weight:300;
+  color:rgba(247,240,230,.3);transition:color .2s;
+}
+.ft-col a:hover{color:var(--ocre)}
+.ft-bot{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:2rem;font-size:.7rem;flex-wrap:wrap;gap:1rem;
+}
+.ft-soc{display:flex;gap:1.5rem}
+.ft-soc a{
+  color:rgba(247,240,230,.2);text-decoration:none;
+  font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;transition:color .2s;
+}
+.ft-soc a:hover{color:var(--ocre)}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .65s,transform .65s}
+.rv.in{opacity:1;transform:none}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero-r{display:none}
+  .hero-l{padding:7rem 5vw 5rem}
+  .univers{grid-template-columns:1fr;gap:3.5rem}
+  .prod-grid{grid-template-columns:1fr 1fr}
+  .valeurs{grid-template-columns:1fr}
+  .contact-sect{grid-template-columns:1fr;gap:4rem}
+  .ft-top{grid-template-columns:1fr 1fr;gap:3rem}
+  nav ul{display:none}
+  .form-row{grid-template-columns:1fr}
+  .fg-full{grid-column:span 1}
+  .insta-grid{grid-template-columns:repeat(3,1fr)}
+  .ig:nth-child(n+4){display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="c"></div>
+
+<!-- INTRO -->
+<div id="intro">
+  <div class="intro-mot">
+    <span>E</span><span>t</span><span>h</span><span>n</span><span>i</span><span>c</span><span>s</span>
+  </div>
+  <div class="intro-trait"></div>
+  <div class="intro-sub">Mode & accessoires d'ailleurs</div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">Ethnics</a>
+  <div class="nav-r">
+    <a href="#univers">La boutique</a>
+    <a href="#produits">Collections</a>
+    <a href="#contact">Nous trouver</a>
+    <a href="#contact" class="nav-contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <!-- SVG tissu Rajasthani en fond -->
+  <svg class="tissu" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <pattern id="raj" x="0" y="0" width="50" height="50" patternUnits="userSpaceOnUse">
+        <circle cx="25" cy="25" r="20" fill="none" stroke="#c8874a" stroke-width=".5"/>
+        <circle cx="25" cy="25" r="10" fill="none" stroke="#c8874a" stroke-width=".4"/>
+        <circle cx="25" cy="25" r="3" fill="rgba(200,135,74,.3)"/>
+        <line x1="5" y1="25" x2="45" y2="25" stroke="#c8874a" stroke-width=".3"/>
+        <line x1="25" y1="5" x2="25" y2="45" stroke="#c8874a" stroke-width=".3"/>
+        <line x1="10" y1="10" x2="40" y2="40" stroke="#c8874a" stroke-width=".2"/>
+        <line x1="40" y1="10" x2="10" y2="40" stroke="#c8874a" stroke-width=".2"/>
+        <circle cx="0" cy="0" r="2" fill="rgba(200,135,74,.2)"/>
+        <circle cx="50" cy="0" r="2" fill="rgba(200,135,74,.2)"/>
+        <circle cx="0" cy="50" r="2" fill="rgba(200,135,74,.2)"/>
+        <circle cx="50" cy="50" r="2" fill="rgba(200,135,74,.2)"/>
+      </pattern>
+    </defs>
+    <rect width="400" height="600" fill="url(#raj)"/>
+  </svg>
+
+  <div class="hero-l">
+    <div class="hero-tag">Montpellier · L'Écusson</div>
+    <h1>Le monde<br>dans <em>votre</em><br>garde-robe.</h1>
+    <p class="hero-desc">
+      Robes indiennes, sarouels fluides, bijoux artisanaux, cheicheches colorés —
+      une sélection unique de vêtements et accessoires venus d'Inde, d'Asie et du monde entier.
+    </p>
+    <div class="hero-btns">
+      <a href="#produits" class="btn-plein">Découvrir</a>
+      <a href="#contact" class="btn-vide">Nous trouver</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hs-num">+20</div>
+        <div class="hs-lab">ans de passion &<br>d'exploration</div>
+      </div>
+      <div>
+        <div class="hs-num">7j</div>
+        <div class="hs-lab">de voyage<br>par collection</div>
+      </div>
+      <div>
+        <div class="hs-num">100%</div>
+        <div class="hs-lab">pièces uniques ou<br>petites séries</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-r">
+    <div class="hero-r-bg"></div>
+    <!-- Grand mandala SVG décoratif -->
+    <svg class="hero-mandala" viewBox="0 0 400 400">
+      <g transform="translate(200,200)">
+        <circle r="180" fill="none" stroke="#c8874a" stroke-width=".5"/>
+        <circle r="140" fill="none" stroke="#c8874a" stroke-width=".4"/>
+        <circle r="100" fill="none" stroke="#9b3e1e" stroke-width=".5"/>
+        <circle r="60" fill="none" stroke="#c8874a" stroke-width=".4"/>
+        <circle r="25" fill="none" stroke="#9b3e1e" stroke-width=".6"/>
+        <circle r="6" fill="rgba(200,135,74,.3)"/>
+        <!-- Pétales -->
+        <g stroke="#c8874a" stroke-width=".4" fill="none">
+          <ellipse rx="30" ry="80" transform="rotate(0)"/>
+          <ellipse rx="30" ry="80" transform="rotate(45)"/>
+          <ellipse rx="30" ry="80" transform="rotate(90)"/>
+          <ellipse rx="30" ry="80" transform="rotate(135)"/>
+        </g>
+        <!-- Rayons -->
+        <g stroke="#c8874a" stroke-width=".3" opacity=".6">
+          <line x1="0" y1="-180" x2="0" y2="180"/>
+          <line x1="-180" y1="0" x2="180" y2="0"/>
+          <line x1="-127" y1="-127" x2="127" y2="127"/>
+          <line x1="127" y1="-127" x2="-127" y2="127"/>
+        </g>
+        <!-- Points décoratifs sur les cercles -->
+        <g fill="rgba(200,135,74,.4)">
+          <circle cx="0" cy="-140" r="3"/>
+          <circle cx="99" cy="-99" r="3"/>
+          <circle cx="140" cy="0" r="3"/>
+          <circle cx="99" cy="99" r="3"/>
+          <circle cx="0" cy="140" r="3"/>
+          <circle cx="-99" cy="99" r="3"/>
+          <circle cx="-140" cy="0" r="3"/>
+          <circle cx="-99" cy="-99" r="3"/>
+        </g>
+      </g>
+    </svg>
+    <div class="hero-vertical">Ailleurs</div>
+    <div class="badge-wrap">
+      <div class="badge">
+        <div class="badge-in">
+          <p>Style<br>Bohème</p>
+          <small>Depuis 2004</small>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-ind">
+      <span>Défiler</span>
+    </div>
+  </div>
+</section>
+
+<!-- DÉFILANT -->
+<div class="defilant">
+  <div class="defile">
+    <span>Inde & Asie du Sud</span>
+    <span>Pièces artisanales</span>
+    <span>Style Hippie Chic</span>
+    <span>Montpellier Écusson</span>
+    <span>Robes & Tuniques</span>
+    <span>Bijoux du monde</span>
+    <span>Inde & Asie du Sud</span>
+    <span>Pièces artisanales</span>
+    <span>Style Hippie Chic</span>
+    <span>Montpellier Écusson</span>
+    <span>Robes & Tuniques</span>
+    <span>Bijoux du monde</span>
+  </div>
+</div>
+
+<!-- UNIVERS -->
+<section id="univers">
+  <div class="univers rv">
+    <div class="univ-texte rv">
+      <div class="sect-tag">Notre univers</div>
+      <h2>Une boutique,<br>une <em>passionnée</em>,<br>un voyage.</h2>
+      <p>Depuis plus de vingt ans, Anne parcourt l'Inde, le Vietnam, le Maroc et les bazars du monde pour vous rapporter des pièces introuvables ailleurs à Montpellier. Chaque vêtement a été touché, choisi, aimé avant d'arriver en boutique.</p>
+      <p>Tuniques brodées à la main, sarouels en coton léger, robes aux imprimés naturels, cheicheches dans toutes les couleurs — ici, tout vient d'ailleurs, et tout raconte une histoire.</p>
+      <div class="univ-sig">— Anne Brager</div>
+      <a href="#contact" class="univ-lien">Venir nous voir →</a>
+    </div>
+    <div class="univ-visuel rv">
+      <div class="uv-main">
+        <div class="uv-glow"></div>
+        <div class="uv-pattern"></div>
+        <!-- SVG mandala petit -->
+        <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.07" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice">
+          <defs><pattern id="m2" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
+            <circle cx="30" cy="30" r="24" fill="none" stroke="#c8874a" stroke-width=".6"/>
+            <circle cx="30" cy="30" r="14" fill="none" stroke="#9b3e1e" stroke-width=".5"/>
+            <circle cx="30" cy="30" r="4" fill="rgba(200,135,74,.4)"/>
+            <line x1="30" y1="6" x2="30" y2="54" stroke="#c8874a" stroke-width=".3"/>
+            <line x1="6" y1="30" x2="54" y2="30" stroke="#c8874a" stroke-width=".3"/>
+            <line x1="13" y1="13" x2="47" y2="47" stroke="#c8874a" stroke-width=".2"/>
+            <line x1="47" y1="13" x2="13" y2="47" stroke="#c8874a" stroke-width=".2"/>
+          </pattern></defs>
+          <rect width="300" height="400" fill="url(#m2)"/>
+        </svg>
+        <div class="uv-corner">
+          <div class="uv-mini">☽</div>
+          <div class="uv-mini">✦</div>
+          <div class="uv-mini">◈</div>
+          <div class="uv-mini">⊕</div>
+        </div>
+      </div>
+      <div class="uv-label">
+        <h3>L'art du<br><em>voyage</em></h3>
+        <p>Inde · Vietnam · Maroc · Monde</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUITS -->
+<section class="produits rv" id="produits">
+  <div class="prod-head rv">
+    <div>
+      <div class="sect-tag">Nos collections</div>
+      <h2>Ce que vous<br><em>trouverez</em> ici.</h2>
+    </div>
+    <p>Renouvelé au rythme des voyages d'Anne. Jamais deux fois la même pièce.</p>
+  </div>
+  <div class="prod-grid rv">
+    <div class="prod-card">
+      <div class="pc-inner pc1">
+        <svg class="pc-deco" width="180" height="220" viewBox="0 0 180 220">
+          <defs><pattern id="p1" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
+            <circle cx="15" cy="15" r="12" fill="none" stroke="#c8874a" stroke-width=".5"/>
+            <circle cx="15" cy="15" r="4" fill="rgba(200,135,74,.4)"/>
+          </pattern></defs>
+          <rect width="180" height="220" fill="url(#p1)"/>
+        </svg>
+      </div>
+      <div class="pc-overlay">
+        <div class="pc-cat">Vêtements femme</div>
+        <div class="pc-titre">Robes &<br><em>Tuniques</em></div>
+        <div class="pc-arrow">Voir →</div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="pc-inner pc2"></div>
+      <div class="pc-overlay">
+        <div class="pc-cat">Confort & fluidité</div>
+        <div class="pc-titre">Sarouels<br><em>& Pantalons</em></div>
+        <div class="pc-arrow">Voir →</div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="pc-inner pc3"></div>
+      <div class="pc-overlay">
+        <div class="pc-cat">Artisanat</div>
+        <div class="pc-titre">Bijoux<br><em>du monde</em></div>
+        <div class="pc-arrow">Voir →</div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="pc-inner pc4"></div>
+      <div class="pc-overlay">
+        <div class="pc-cat">Textiles</div>
+        <div class="pc-titre">Cheicheches<br><em>& Châles</em></div>
+        <div class="pc-arrow">Voir →</div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="pc-inner pc5"></div>
+      <div class="pc-overlay">
+        <div class="pc-cat">Mode homme</div>
+        <div class="pc-titre">Vêtements<br><em>Hommes</em></div>
+        <div class="pc-arrow">Voir →</div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="pc-inner pc6"></div>
+      <div class="pc-overlay">
+        <div class="pc-cat">Maroquinerie</div>
+        <div class="pc-titre">Sacs &<br><em>Accessoires</em></div>
+        <div class="pc-arrow">Voir →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALEURS -->
+<div class="valeurs rv">
+  <div class="val rv">
+    <div class="val-num">01</div>
+    <h3>Sélection <em>à la main</em></h3>
+    <p>Chaque pièce est choisie directement chez le créateur ou l'artisan, lors de voyages annuels en Inde et en Asie. Rien n'est acheté sur catalogue.</p>
+  </div>
+  <div class="val rv">
+    <div class="val-num">02</div>
+    <h3>Petites <em>séries</em></h3>
+    <p>Jamais de produit industriel. Des petites séries, souvent des pièces uniques. Vous portez quelque chose que personne d'autre à Montpellier ne possède.</p>
+  </div>
+  <div class="val rv">
+    <div class="val-num">03</div>
+    <h3>Prix <em>justes</em></h3>
+    <p>Des créations artisanales de qualité à des tarifs accessibles. Anne négocie directement avec les artisans pour vous offrir le meilleur rapport qualité-prix.</p>
+  </div>
+</div>
+
+<!-- INSTAGRAM -->
+<section class="insta rv">
+  <div class="sect-tag rv">Suivez-nous</div>
+  <h2 class="rv" style="color:var(--sable)">Nos <em>dernières</em> arrivées</h2>
+  <p class="insta-handle rv">@ethnics_montpellier · Facebook · Instagram</p>
+  <div class="insta-grid rv">
+    <div class="ig"><div class="ig-in ig1"></div><div class="ig-hover">♡</div></div>
+    <div class="ig"><div class="ig-in ig2"></div><div class="ig-hover">♡</div></div>
+    <div class="ig"><div class="ig-in ig3"></div><div class="ig-hover">♡</div></div>
+    <div class="ig"><div class="ig-in ig4"></div><div class="ig-hover">♡</div></div>
+    <div class="ig"><div class="ig-in ig5"></div><div class="ig-hover">♡</div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-sect rv">
+    <div class="rv">
+      <div class="sect-tag">Venir nous voir</div>
+      <h2>La <em>boutique</em></h2>
+      <div class="adresse-bloc rv">
+        <h4>Ethnics — Montpellier</h4>
+        <p>
+          24 rue de l'Aiguillerie<br>
+          34000 Montpellier<br>
+          Quartier de l'Écusson<br><br>
+          <a href="tel:0467662283">04 67 66 22 83</a>
+        </p>
+      </div>
+      <div class="horaires-table rv">
+        <div class="hor"><span class="hor-j">Lundi</span><span class="hor-h">14h – 19h</span></div>
+        <div class="hor"><span class="hor-j">Mardi – Samedi</span><span class="hor-h">10h – 19h</span></div>
+        <div class="hor"><span class="hor-j">Dimanche</span><span class="hor-h ferm">Fermé</span></div>
+      </div>
+      <div class="map-wrap rv">
+        <iframe
+          src="https://www.openstreetmap.org/export/embed.html?bbox=3.874%2C43.607%2C3.882%2C43.613&layer=mapnik&marker=43.60996%2C3.87920"
+          title="Ethnics Montpellier — 24 rue de l'Aiguillerie"
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+    <div class="rv">
+      <div class="sect-tag">Nous écrire</div>
+      <h2>Une <em>question</em> ?</h2>
+      <div class="form-wrap">
+        <div class="form-row">
+          <div class="fg"><label>Prénom</label><input type="text" placeholder="Sophie"></div>
+          <div class="fg"><label>Nom</label><input type="text" placeholder="Martin"></div>
+        </div>
+        <div class="form-row">
+          <div class="fg"><label>Email</label><input type="email" placeholder="sophie@email.fr"></div>
+          <div class="fg"><label>Téléphone</label><input type="tel" placeholder="06 00 00 00 00"></div>
+        </div>
+        <div class="form-row" style="grid-template-columns:1fr">
+          <div class="fg fg-full"><label>Message</label><textarea placeholder="Votre message, une question sur un article, une disponibilité…"></textarea></div>
+        </div>
+        <button class="form-btn" id="fbtn">Envoyer le message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-top">
+    <div>
+      <div class="ft-logo">Ethnics</div>
+      <p class="ft-tagline">Vêtements et accessoires d'ailleurs au cœur de l'Écusson de Montpellier. Mode bohème, pièces artisanales, style hippie chic depuis plus de 20 ans.</p>
+    </div>
+    <div class="ft-col">
+      <h4>Collections</h4>
+      <ul>
+        <li><a href="#">Robes & Tuniques</a></li>
+        <li><a href="#">Sarouels & Pantalons</a></li>
+        <li><a href="#">Bijoux artisanaux</a></li>
+        <li><a href="#">Cheicheches & Châles</a></li>
+        <li><a href="#">Sacs & Maroquinerie</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>La boutique</h4>
+      <ul>
+        <li><a href="#">Notre histoire</a></li>
+        <li><a href="#">Nos voyages</a></li>
+        <li><a href="#">Nouveautés</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Facebook</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Infos pratiques</h4>
+      <ul>
+        <li><a href="#">24 rue de l'Aiguillerie</a></li>
+        <li><a href="tel:0467662283">04 67 66 22 83</a></li>
+        <li><a href="#">Lun : 14h – 19h</a></li>
+        <li><a href="#">Mar–Sam : 10h – 19h</a></li>
+        <li><a href="#">Accès PMR</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <span>© 2026 Ethnics Montpellier · Tous droits réservés · 24 rue de l'Aiguillerie 34000 Montpellier</span>
+    <div class="ft-soc">
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Intro
+window.addEventListener('load',()=>{
+  setTimeout(()=>document.getElementById('intro').classList.add('out'),1800);
+});
+
+// Curseur
+const cur=document.getElementById('c');
+document.addEventListener('mousemove',e=>{
+  cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';
+});
+document.querySelectorAll('a,button,.prod-card,.val,.ig').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cur.classList.add('xl'));
+  el.addEventListener('mouseleave',()=>cur.classList.remove('xl'));
+});
+
+// Nav scroll
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('bg',scrollY>60));
+
+// Reveal
+const ob=new IntersectionObserver(en=>{
+  en.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});
+},{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>ob.observe(el));
+
+// Form
+document.getElementById('fbtn').addEventListener('click',e=>{
+  e.preventDefault();
+  const b=e.target;
+  b.textContent='Message envoyé ✓';
+  b.style.background=var_to_val('--vert')||'#3d6642';
+  setTimeout(()=>{b.textContent='Envoyer le message →';b.style.background=''},3000);
+});
+function var_to_val(v){
+  return getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+}
+</script>
+</body>
+</html>
